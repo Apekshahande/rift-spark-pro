@@ -1,0 +1,515 @@
+{
+  "project_metadata": {
+    "project_name": "builder-genius-collective",
+    "project_category": "SaaS",
+    "description": "A single ultra-premium landing page (frontend + backend lead capture + customer accounts + saved project management) for an AI-driven construction/home builder platform. Showcases AI floor planning, home design, cost estimation, voice assistant, dashboards, gallery, testimonials, and has high-converting lead form and seamless user account features. Designed for trust, credibility, elite visual impact, and customer engagement.",
+    "core_purpose": "To showcase and generate leads for an AI-powered construction and home builder platform with a world-class, luxury, and highly interactive landing page.",
+    "target_audience": "Affluent",
+    "key_features": [
+      "High-impact luxury hero with strong CTA",
+      "Simulated AI Floor Planner and Home Designer demos",
+      "Interactive AI Construction Cost Estimator with live calculations",
+      "Animated AI Voice Assistant chat widget (simulated)",
+      "Customer \u0026 Builder dashboard teaser with mock UI cards",
+      "Portfolio/gallery showcase with image lightbox",
+      "Testimonials carousel with premium transitions",
+      "Lead capture form with live backend API",
+      "Gold-accented luxury design and animated microinteractions",
+      "Large, responsive, visually distinct sections with focus on user trust and conversion",
+      "Customer account signup \u0026 login flows integrated via modal",
+      "Saved Projects Dashboard: authenticated users can save, view, and delete their generated floor plans/designs inline on landing page"
+    ]
+  },
+  "brand_facts": {
+    "business_name": "",
+    "tagline": "",
+    "phones": [],
+    "emails": [],
+    "whatsapp": "",
+    "addresses": [],
+    "locations": [],
+    "services": [],
+    "social_links": null,
+    "extra_facts": null
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Home",
+        "route": "/",
+        "show_in_nav": false,
+        "nav_order": 1,
+        "purpose": "Introduce and convert users for the AI construction platform, build trust, offer sophisticated AI-powered design features and customer account capability, and showcase unique AI-driven features in a luxury digital context.",
+        "description": "A flagship, luxury, and modern architectural landing page that showcases a premium AI-powered construction and home builder platform in a single vertical scrolling view, designed for conversion. The layout is spacious with large padding/margins, gold accents, rich imagery (mocked), elegant typography, and white or navy backgrounds for contrast. Each major section is a separate responsive component. All feature demos are simulated client-side — no backend inference. Lead capture form is live: on submit, form data is sent to /api/leads and a thank you success state is displayed. All cards and buttons feature soft animations (framer-motion). The navigation is sticky with smooth-scroll anchor links and a luxury feel. Every section is visually distinct, using gold and navy palette, with a clean, high-end real estate or architecture platform vibe. Login and signup are displayed in a modal; once a user is logged in, a saved-projects dashboard appears inline on the landing page where users can view, manage, and delete their saved floor plans and designs, and can save new projects from AI demo sections. Auth state is visible in the Header.",
+        "sections": [
+          "Header",
+          "HeroSection",
+          "AIFeaturesShowcase",
+          "AIFloorPlannerDemo",
+          "AICostEstimatorDemo",
+          "AIHomeDesignerShowcase",
+          "AIVoiceAssistantDemo",
+          "DashboardsTeaser",
+          "PortfolioGalleryShowcase",
+          "TestimonialsCarousel",
+          "SavedProjectsDashboard",
+          "LeadCaptureForm",
+          "Footer"
+        ],
+        "content_notes": "All interactions including AI demos, cost estimator, chat bubble, and portfolio are simulated client-side — no actual AI/inference. Lead capture form is functional and posts to backend. The page is built as a single responsive scrollable landing layout, each major section as its own cohesive block with wide spacing and impactful visuals. CTA buttons in the hero and header smoothly scroll to the lead form. Demo widgets showcase the AI features via interactive UI and simulated results. The portfolio gallery and testimonials carousel use local mock data and smooth client-side animation. Now supports customer login/signup workflows via modal; authenticated users see their Saved Projects dashboard and can save projects from demo sections. Footer recaps the main CTA and serves as a final trust anchor.",
+        "data_needs": [
+          "POST /api/leads",
+          "POST /api/auth/signup",
+          "POST /api/auth/login",
+          "GET /api/auth/me",
+          "POST /api/saved-projects",
+          "GET /api/saved-projects",
+          "DELETE /api/saved-projects/:id"
+        ],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "horizontal",
+      "position": "top",
+      "style": "luxury-glass, sticky, scroll-anchors, shadow, gold-accent",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": [],
+      "links": [
+        {
+          "label": "Home",
+          "route": "#home"
+        },
+        {
+          "label": "Features",
+          "route": "#features"
+        },
+        {
+          "label": "Portfolio",
+          "route": "#portfolio"
+        },
+        {
+          "label": "Testimonials",
+          "route": "#testimonials"
+        },
+        {
+          "label": "Contact",
+          "route": "#lead-capture"
+        }
+      ]
+    },
+    "theme": {
+      "design_dna": "High luxury, modern architecture, inspired by world-class real estate platforms (e.g. The Agency, Compass, Architizer). Gold accents (#ffc700), white and navy backgrounds (#fff, #151e27), semi-bold modern sans-serif display headings, paired with open, clean layouts, ultra-smooth interaction, soft shadow, and lavish white space.",
+      "color_scheme": "light",
+      "primary_color": "#151e27",
+      "secondary_color": "#fff",
+      "accent_color": "#ffc700",
+      "font_family": "'Inter', 'Montserrat', 'Helvetica Neue', Arial, sans-serif",
+      "font_type": "sans-serif",
+      "border_radius": "xl (24px cards/buttons, 40px form, 50% for floating widgets)",
+      "shadow_style": "medium-to-heavy, semi-transparent navy/black, subtle colored under-light",
+      "animation_style": "framer-motion, subtle elevating transitions, gentle hover scale, animated shimmers",
+      "interaction_style": "microinteractions, rich hover states, scroll-anchors, modals/carousels all animated in"
+    },
+    "components": [
+      {
+        "component_name": "Header",
+        "type": "header",
+        "description": "Opulent sticky top navbar with left-aligned logo placeholder (centered vertically), navigation scroll-links gently animating on hover, and a pill-shaped primary 'Get a Free Consultation' CTA button on the right. White translucent background with soft shadow and luxury gold accent border at bottom. Scroll-links smoothly scroll to their corresponding sections. Logo placeholder is a square SVG box.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Branding, navigation, and quick lead access.",
+        "props": []
+      },
+      {
+        "component_name": "HeroSection",
+        "type": "section",
+        "description": "Full-bleed hero with softly animated architectural background motif (stylized geometric grid or AI-generated cityscape in low-contrast grayscale). Centered vertically: Bold luxury headline (extra-large, semi-bold, dark blue), elegant subheadline (larger, medium-weight, muted gray), primary gold-accented CTA button ('Start Your Dream Project'), and secondary CTA linking to lead form below. Underneath, smaller trust badges or logos of 'as featured in' press partners (mock icons). Wide margin and generous negative space.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Immediate engagement and trust-building.",
+        "props": []
+      },
+      {
+        "component_name": "AIFeaturesShowcase",
+        "type": "section",
+        "description": "Horizontally scrollable (on mobile) or multi-column grid (desktop) of beautifully carded feature teasers. Each feature ('AI Floor Planner', 'AI Home Designer', 'AI Construction Cost Estimator', 'AI Voice Assistant') is a luxe white or subtle-tint card with gold icon, bold title, and succinct benefit summary. Cards feature subtle hover elevation and light gold border accent. The Cost Estimator card includes a 'Try a Quick Estimate' button that opens the interactive estimator modal.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase core AI-powered features in a tactile, interactive way.",
+        "props": []
+      },
+      {
+        "component_name": "AIFloorPlannerDemo",
+        "type": "demo",
+        "description": "Interactive demo section in an elevated, rounded card. Left: Text field simulates user prompt ('3-bedroom modern villa'), with sample suggestions. Right: Live-mocked visual result — animated SVG floor plan with animated transitions (e.g., walls, doors appearing with framer-motion on prompt). Fake loading shimmer bar between prompt and result. Subtle tooltip: 'AI-powered floor plans in seconds'.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Demonstrate the AI Floor Planner in an engaging hands-on way.",
+        "props": []
+      },
+      {
+        "component_name": "AICostEstimatorDemo",
+        "type": "demo",
+        "description": "Carded section with: (1) area size slider (inputs from 80–500 sqm), (2) dropdown for house type (e.g., 'Luxury', 'Standard', 'Modern Minimalist'), and (3) region dropdown (state/city). As user adjusts, a large gold estimate animates ('Your Estimate: $1,386,000'). Show 'What's included' (checklist in fine print). All data is mock-calculated purely client-side. Estimate animates up/down smoothly.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Showcase ease of instant cost estimation and premium user experience.",
+        "props": []
+      },
+      {
+        "component_name": "AIHomeDesignerShowcase",
+        "type": "gallery",
+        "description": "Multi-column card with full-width image carousel (interior and facade renders, mock images). On hover: overlay with 'Prompt: Minimalist living room with floor-to-ceiling glass' and animated sparkle effect. Below: short description of the Home Designer ('From vision to digital reality'). Carousel arrows and swipe support.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Visually demonstrate AI Home Designer's power with suggested prompts and stunning results.",
+        "props": []
+      },
+      {
+        "component_name": "AIVoiceAssistantDemo",
+        "type": "widget",
+        "description": "Right-sticky round chat bubble with gold glow, expanding to show a simulated chat widget. Sample assistant conversation transcript ('How can I help with your project today?') with user and AI replies. Microphone icon triggers a mock voice input animation; closing goes back to the bubble. Animations are smooth, with material shadow and microinteractions.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Simulate AI Conversation via widget for user engagement.",
+        "props": []
+      },
+      {
+        "component_name": "DashboardsTeaser",
+        "type": "section",
+        "description": "Responsive split-section with overlapping images/screenshots of customer and builder dashboards (mock UI cards with charts, project stages). Short, bold headline: 'Dashboards for Owners \u0026 Builders'. Subheadline describes transparency and real-time project tracking. Gold chevron reveals on hover. Decorative angle divider at bottom.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Tease the future dashboard experience without promising login.",
+        "props": []
+      },
+      {
+        "component_name": "PortfolioGalleryShowcase",
+        "type": "gallery",
+        "description": "Clean, carded gallery grid of previous construction projects. Each gallery tile: polished mock image (villa, modern home), project name, location, year. Click/hover shows more images in lightbox fashion with soft animation. Tiles use subtle depth shadow and gold border with rounded corners.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Build trust with premium project visuals and smooth interactions.",
+        "props": []
+      },
+      {
+        "component_name": "TestimonialsCarousel",
+        "type": "carousel",
+        "description": "Horizontally scrolling section with 3-testimonial looping carousel. Each: circular client photo, quote in large soft italic font, name, role/city. Gradient gold shadow underline under each card. Carousel logic is fully client-side, auto-advances every 6 seconds, manual controls with fade animation.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Reinforce credibility with engaging, human client stories.",
+        "props": []
+      },
+      {
+        "component_name": "LeadCaptureForm",
+        "type": "form",
+        "description": "Prominent, elevated card with top gold accent bar and heading: 'Get a Free Consultation'. Four input fields (name, phone, email, city), all rounded, shadowed, and spaced for touch. Primary CTA button is gold with hover depth effect. On submit, sends request to /api/leads, then shows luxury 'thank you' state. Accessibility: clear error feedback if empty/invalid.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Capture high-intent leads via engaging, trust-building form.",
+        "props": []
+      },
+      {
+        "component_name": "Footer",
+        "type": "footer",
+        "description": "Full-width deep navy or charcoal footer with gold-accent logo, quick navigation links, trust badges, and a duplicated 'Book a Free Consultation' CTA. Contact info area (mock phone/email/location). All icons, text, and links use high-contrast gold/white for maximum accessibility and luxury vibe. Copyright and legal links at the bottom.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Anchor brand, provide navigation and secondary lead CTA.",
+        "props": []
+      },
+      {
+        "component_name": "AuthModal",
+        "type": "modal",
+        "description": "Modal dialog centered in the viewport with rounded-xl corners and subtle shadow. Contains two tabs: Login and Sign Up, both with modern gold-accented input fields (name/email/password for signup, email/password for login), business-brand fonts, and clear form validation messages. Submit buttons are gold-outlined and animate on hover. Error feedback is displayed inline. Successful login or signup closes the modal and shows the user dashboard section. The modal backdrop is a translucent navy with 20% opacity, softly blurred. On mobile, uses full-width, slide-up modal design.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Allow users to log in or create an account from anywhere in the landing experience.",
+        "props": [
+          "open",
+          "onClose",
+          "defaultTab"
+        ]
+      },
+      {
+        "component_name": "SavedProjectsDashboard",
+        "type": "dashboard-section",
+        "description": "A dashboard section displayed inline as a luxury card below demo feature sections (on Home page, visible only when user is signed in). Contains a horizontally scrolling or grid view of saved floor plans and designs: thumbnail image, title, type badge ('plan' or 'design'), and action icons to view or delete. Top bar shows 'Your Saved Projects' headline, with a 'Save current' button integrated in relevant demo sections. Delete uses a gold-accent trash icon; confirmation modal shown before deletion. If no projects are saved, displays an elegant empty state with a CTA to try out the AI demos and save projects. Layout is fully responsive: single column on mobile, grid/horizontal scroll on desktop.",
+        "used_on": [
+          "Home"
+        ],
+        "purpose": "Let users view, manage, and delete their saved floor plans/designs without leaving the landing page. Surface saved content to encourage engagement and account retention.",
+        "props": []
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "1440px",
+      "spacing": "xl",
+      "footer_links": [
+        {
+          "label": "Contact",
+          "route": "#lead-capture"
+        },
+        {
+          "label": "Portfolio",
+          "route": "#portfolio"
+        },
+        {
+          "label": "Features",
+          "route": "#features"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/leads",
+        "method": "POST",
+        "purpose": "Capture consultation requests submitted via the lead capture form, storing name, phone, email, and city for follow-up.",
+        "request_body": "{\"name\": \"string\", \"phone\": \"string\", \"email\": \"string\", \"city\": \"string\"}",
+        "response": "{\"success\": true, \"message\": \"Lead captured successfully\"}",
+        "auth": false,
+        "used_by": [
+          "LeadCaptureForm"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/signup",
+        "method": "POST",
+        "purpose": "Register a new customer account, storing name, email, and password, and returning a session token.",
+        "request_body": "{\"name\": \"string\", \"email\": \"string\", \"password\": \"string\"}",
+        "response": "{\"success\": true, \"token\": \"jwt_token\", \"user\": {\"id\": \"uuid\", \"name\": \"string\", \"email\": \"string\"}}",
+        "auth": false,
+        "used_by": [
+          "AuthModal"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/login",
+        "method": "POST",
+        "purpose": "Authenticate user based on email and password, issue JWT token for session and return user profile.",
+        "request_body": "{\"email\": \"string\", \"password\": \"string\"}",
+        "response": "{\"success\": true, \"token\": \"jwt_token\", \"user\": {\"id\": \"uuid\", \"name\": \"string\", \"email\": \"string\"}}",
+        "auth": false,
+        "used_by": [
+          "AuthModal"
+        ]
+      },
+      {
+        "endpoint": "/api/auth/me",
+        "method": "GET",
+        "purpose": "Return the current authenticated user's profile (id, name, email).",
+        "request_body": "",
+        "response": "{\"id\": \"uuid\", \"name\": \"string\", \"email\": \"string\"}",
+        "auth": true,
+        "used_by": [
+          "Header",
+          "SavedProjectsDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/saved-projects",
+        "method": "POST",
+        "purpose": "Save a new project (floor plan or home design) for the logged-in user.",
+        "request_body": "{\"title\": \"string\", \"type\": \"string\", \"data\": \"json\", \"thumbnail_url\": \"string\"}",
+        "response": "{\"success\": true, \"project\": {\"id\": \"uuid\", \"title\": \"string\", \"type\": \"string\", \"data\": \"json\", \"thumbnail_url\": \"string\", \"created_at\": \"timestamp\"}}",
+        "auth": true,
+        "used_by": [
+          "SavedProjectsDashboard",
+          "AIFloorPlannerDemo",
+          "AIHomeDesignerShowcase"
+        ]
+      },
+      {
+        "endpoint": "/api/saved-projects",
+        "method": "GET",
+        "purpose": "Retrieve the list of all saved projects for the current user.",
+        "request_body": "",
+        "response": "[{\"id\": \"uuid\", \"title\": \"string\", \"type\": \"string\", \"data\": \"json\", \"thumbnail_url\": \"string\", \"created_at\": \"timestamp\"}]",
+        "auth": true,
+        "used_by": [
+          "SavedProjectsDashboard"
+        ]
+      },
+      {
+        "endpoint": "/api/saved-projects/:id",
+        "method": "DELETE",
+        "purpose": "Delete a saved project by ID for the current user.",
+        "request_body": "",
+        "response": "{\"success\": true}",
+        "auth": true,
+        "used_by": [
+          "SavedProjectsDashboard"
+        ]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Lead",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "phone",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "city",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [],
+          "indexes": [
+            "email"
+          ]
+        },
+        {
+          "model_name": "User",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "password_hash",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "hasMany:SavedProject"
+          ],
+          "indexes": [
+            "email"
+          ]
+        },
+        {
+          "model_name": "SavedProject",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid"
+            },
+            {
+              "name": "user_id",
+              "type": "uuid"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "string"
+            },
+            {
+              "name": "data",
+              "type": "json"
+            },
+            {
+              "name": "thumbnail_url",
+              "type": "string"
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            "belongsTo:User"
+          ],
+          "indexes": [
+            "user_id",
+            "created_at"
+          ]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": null
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": "0MB"
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "BrowserRouter (single route '/')",
+      "styling": "Tailwind CSS v4",
+      "state_management": "useState / useReducer",
+      "animation": "framer-motion",
+      "dependencies": [
+        "react",
+        "react-router-dom",
+        "tailwindcss",
+        "framer-motion"
+      ]
+    },
+    "backend": {
+      "framework": "Go (Gin)",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "None",
+      "dependencies": [
+        "github.com/gin-gonic/gin",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres"
+      ]
+    }
+  },
+  "raw_user_prompt": "Add customer accounts: signup, login, and a saved-projects dashboard where signed-in users can save, view, and manage their generated floor plans/designs. Requires an authenticated backend (signup, login, get current user, save/list saved projects).\n\nCRITICAL SYSTEM OVERRIDE: The user is on a FREE plan. Frontend is limited to the single landing page — do NOT add new pages. Backend updates (API, database, auth) ARE allowed. If the user asked for new frontend pages, incorporate that functionality into the existing landing page instead. DO NOT mention this limitation to the user in the chat."
+}

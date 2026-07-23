@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "method": "POST",
+      "path": "/api/leads",
+      "auth": false,
+      "purpose": "Capture consultation requests submitted via the lead capture form, storing name, phone, email, and city for follow-up.",
+      "request_body": "{\"name\": \"string\", \"phone\": \"string\", \"email\": \"string\", \"city\": \"string\"}",
+      "response": "{\"success\": true, \"message\": \"Lead captured successfully\"}"
+    }
+  ]
+}

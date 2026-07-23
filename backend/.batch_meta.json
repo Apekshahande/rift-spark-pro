@@ -1,0 +1,1 @@
+{"batch_number":1,"endpoints":["/api/auth/signup","/api/auth/login","/api/auth/me"],"is_last_batch":false,"total_batches":2}
